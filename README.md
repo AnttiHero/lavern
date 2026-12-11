@@ -51,6 +51,10 @@ open http://localhost:5173
 
 Demo mode runs the dashboard, the Clawern view, and the cinematic guided tour without an API key. To run real engagements, add `ANTHROPIC_API_KEY` (or `MISTRAL_API_KEY` for the EU provider) to `.env`. It's auto-created from `.env.example` on first run.
 
+## Deploying
+
+For a hosted, team-facing instance instead of a laptop install, see [Deploy Lavern on Floo](docs/deploy-floo.md): the full app (API server plus built dashboard, the same shape as the `Dockerfile`) on Floo hosting, with provider keys and auth set through env vars. The Docker path is `docker compose up -d` (see [`docker-compose.yml`](docker-compose.yml)); `vercel.json` and `netlify.toml` only publish the marketing site and demo. Note the guide's auth and SQLite persistence caveats before exposing a deployment publicly.
+
 ## What's in the box
 
 - **67 agent prompts**: 59 specialists, 7 workflow-specific orchestrators (`orchestrator-{adversarial,counsel,full-bench,review,roundtable,tabulate,verification}.ts`), and 1 generic base orchestrator (`orchestrator.ts`)
